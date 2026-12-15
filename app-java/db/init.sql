@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS visita (
+  id BIGSERIAL PRIMARY KEY,
+  navegador TEXT,
+  fecha TIMESTAMPTZ NOT NULL DEFAULT now()
+);

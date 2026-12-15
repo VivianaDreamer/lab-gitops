@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: lab
+data:
+  AMBIENTE: "Kubernetes con base de datos"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: db-init
+  namespace: lab
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+data:
+  init.sql: |
+    CREATE TABLE IF NOT EXISTS visita (
+      id BIGSERIAL PRIMARY KEY,
+      navegador TEXT,
+      fecha TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
