@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: saludo
+  namespace: lab
+data:
+  mensaje: "hola desde git"
